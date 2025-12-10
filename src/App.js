@@ -1,23 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
 function App() {
+  let [value, setValue] = useState("");
+  let [list, setList] = useState([]);
+
+  function handleAdd() {
+    setList([...list, { id: Date.now(), text: value }]);
+    setValue("");
+  }
+  function removeItem(id) {
+    return setList((list) => list.filter((l) => l.id !== id));
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <button onClick={handleAdd}>Add</button>
+      <ul>
+        {list.map((l) => {
+          return (
+            <li key={l.id}>
+              {l.text}
+              <button onClick={() => removeItem(l.id)}>Remove</button>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
